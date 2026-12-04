@@ -26,55 +26,12 @@ data (see https://github.com/UniversalDependencies/docs/issues/296 for a discuss
 for and Matthias Buch-Kromann was kind enough to grant the permission to use the Creative Commons
 license as an alternative.
 
-# Data split
-
-The sentences of DDT come from the documents of the Copenhagen Dependency Treebank
-(CDT). In earlier releases, the sentences of a document were spread over the training,
-development and test data, so a model trained on the training data had seen other
-sentences of the same documents as the test sentences. For instance, 10% of the named
-entities in the test sentences also occur in a training sentence from the same
-document. This is described in more detail in
-https://centre-for-humanities-computing.github.io/DaCy/blog/2026-11-25-train-test-split/index.html.
-
-The sentences are now grouped into their documents, in the order of the text, and the
-split follows the documents, as recommended in the UD guidelines: the test data has
-at least 10K words, the development data 10% of the remaining words, and the rest is
-training data. The split is stratified by the medium of the documents in the PAROLE
-corpus (newspaper, book, magazine and the rest), so each medium has about the same
-share of each part. 75 sentences could not be placed in a document and are documents
-of their own.
-
-Each document starts with a `newdoc id` (`cdt-` and the number of the CDT document,
-or `unplaced-` for the sentences that could not be placed) and the medium, genre and
-topic of the text in the PAROLE corpus, as `meta::medium`, `meta::genre` and
-`meta::topic`. The `sent_id` of each sentence is the document id and the position of
-the sentence in the document, and the sentence id of earlier releases is kept as
-`orig_sent_id`.
-
-The same split is used in the dataset https://huggingface.co/datasets/chcaa/dacy-data,
-which also adds coreference (DaCoref) to the documents.
-
-# Named entities
-
-The MISC column contains the named entities of DaNE (Hvingelby et al., 2020), which
-annotates all sentences of DDT with the entity types `PER`, `LOC`, `ORG` and `MISC`. The
-entities are given as BIO tags in the attribute `name`, as in the Norwegian treebanks
-annotated with NorNE: `name=B-PER` for the first token of a person name, `name=I-PER`
-for the following tokens, and `name=O` for tokens outside a named entity.
-
 # Acknowledgments
 
-Contributors
+Contributors (in order of last names)
 
 - Anders Johannsen
 - Héctor Martínez Alonso
-- Rasmus Hvingelby
-- Amalie Brogaard Pauli
-- Maria Barrett
-- Christina Rosted
-- Lasse Malm Lidegaard
-- Anders Søgaard
-- Kenneth Enevoldsen
 - Barbara Plank
 
 ## References
@@ -84,10 +41,6 @@ Contributors
 
 * Buch-Kromann, Matthias T., Line Mikkelsen, and Stine Kern Lynge.
   "Danish dependency treebank.". TLT. 2003.
-
-* Hvingelby, Rasmus, Amalie Brogaard Pauli, Maria Barrett, Christina Rosted, Lasse
-  Malm Lidegaard, and Anders Søgaard. "DaNE: A Named Entity Resource for Danish".
-  LREC 2020.
 
 * Keson, Britt (1998). Documentation of The Danish Morpho-syntactically Tagged PAROLE Corpus.
 Technical report, DSL
@@ -107,15 +60,6 @@ POS tags: 17
 Category=value feature pairs: 46
 
 # CHANGELOG
-
-### NOTES FOR THE NEXT RELEASE
-
-- new data split that keeps the documents of CDT together and is stratified by the
-  medium of the texts (see "Data split"); the annotation of the sentences is unchanged
-- the sentences are grouped into documents, with `newdoc id` and the PAROLE medium,
-  genre and topic of each document as `meta::` comments
-- new sentence ids, with the previous ids as `orig_sent_id`
-- added the named entities of DaNE as BIO tags in MISC (`name=B-PER`, ...)
 
 ### NOTES FOR RELEASE 2.11
 
@@ -230,7 +174,7 @@ UPOS: converted from manual
 XPOS: not available
 Features: converted from manual
 Relations: converted from manual
-Contributors: Johannsen, Anders; Martínez Alonso, Héctor; Hvingelby, Rasmus; Pauli, Amalie Brogaard; Barrett, Maria; Rosted, Christina; Lidegaard, Lasse Malm; Søgaard, Anders; Enevoldsen, Kenneth; Plank, Barbara
+Contributors: Johannsen, Anders; Martínez Alonso, Héctor; Plank, Barbara
 Contributing: here
 Contact: zeman@ufal.mff.cuni.cz
 ===============================================================================
